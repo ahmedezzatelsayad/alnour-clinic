@@ -8,5 +8,16 @@ document.addEventListener("DOMContentLoaded", () => {
     el.appendChild(document.createTextNode(" " + (C.name || "")));
   });
   const f = document.querySelector("footer");
-  if (f) f.innerHTML = `<div>${C.name || ""} · ${C.address || ""}</div><div style="white-space:nowrap;font-size:14px">تليفون: ${C.phone || ""}</div>`;
+  if (f) {
+    const line = document.createElement("div");
+    line.textContent = `${C.name || ""} · ${C.address || ""}`;
+    f.textContent = "";
+    f.appendChild(line);
+    if (C.phone) {
+      const ph = document.createElement("div");
+      ph.style.cssText = "white-space:nowrap;font-size:14px";
+      ph.textContent = `تليفون: ${C.phone}`;
+      f.appendChild(ph);
+    }
+  }
 });
