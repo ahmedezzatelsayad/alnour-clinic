@@ -26,7 +26,7 @@ th,td{padding:14px 16px;text-align:right;border-bottom:1px solid #e6ecf2;font-si
 th{background:#2C4E70;color:#fff}
 footer{background:#22405F;color:#dfe7ef;padding:24px 40px;margin-top:26px;font-size:15px;display:flex;justify-content:space-between}
 .ok{background:#e7f6ec;border:1px solid #9ad4ae;color:#1f6b3a;padding:14px;border-radius:9px;margin-top:16px;display:none}
-</style></head><body><header><div class="logo"><span class="badge">ن</span> عيادة النور</div><nav><a href="index.html">الرئيسية</a><a href="services.html">خدماتنا</a><a href="doctors.html" style="color:#F2B233">الدكاترة</a><a href="booking.html">احجز موعد</a><a href="contact.html">تواصل</a><a href="admin.html">لوحة الأدمن</a></nav></header><h2 class="sec">فريق الدكاترة</h2><div class="grid" id="doc-grid"></div>
+</style><link rel="stylesheet" href="responsive.css"></head><body><header><div class="logo"><span class="badge">ن</span> عيادة النور</div><nav><a href="index.html">الرئيسية</a><a href="services.html">خدماتنا</a><a href="doctors.html" style="color:#F2B233">الدكاترة</a><a href="booking.html">احجز موعد</a><a href="contact.html">تواصل</a><a href="admin.html">لوحة الأدمن</a></nav></header><h2 class="sec">فريق الدكاترة</h2><div class="grid" id="doc-grid"></div>
 <script>
 fetch("/api/catalog").then(r=>r.json()).then(d=>{
   const g=document.getElementById("doc-grid");
