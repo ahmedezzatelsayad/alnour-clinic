@@ -1,0 +1,10 @@
+{
+  "name": "alnour-clinic",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "ADMIN_TOKEN=devtoken node dev-server.mjs"
+  }
+}
