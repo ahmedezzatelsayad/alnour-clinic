@@ -26,14 +26,14 @@ th,td{padding:14px 16px;text-align:right;border-bottom:1px solid #e6ecf2;font-si
 th{background:#2C4E70;color:#fff}
 footer{background:#22405F;color:#dfe7ef;padding:24px 40px;margin-top:26px;font-size:15px;display:flex;justify-content:space-between}
 .ok{background:#e7f6ec;border:1px solid #9ad4ae;color:#1f6b3a;padding:14px;border-radius:9px;margin-top:16px;display:none}
-</style></head><body><header><div class="logo"><span class="badge">ن</span> عيادة النور</div><nav><a href="index.html" style="color:#F2B233">الرئيسية</a><a href="services.html">خدماتنا</a><a href="doctors.html">الدكاترة</a><a href="booking.html">احجز موعد</a><a href="contact.html">تواصل</a><a href="admin.html">لوحة الأدمن</a></nav></header><section class="hero"><div><h1>رعاية طبية تبدأ من أول كلمة</h1><p>عيادة النور — أسنان، جلدية، وباطنة. مواعيد دقيقة، ودكاترة متخصصين، وحجز أونلاين في أقل من دقيقة.</p><a class="btn" href="booking.html">احجز موعدك</a><a class="btn ghost" href="services.html">الخدمات</a></div><div class="card"><h3 style="color:#22405F;font-size:22px">مواعيد اليوم</h3><table style="margin-top:14px" id="today-table"><tr><th>الدكتور</th><th>المواعيد</th></tr></table>
+</style><link rel="stylesheet" href="responsive.css"></head><body><header><div class="logo"><span class="badge">ن</span> عيادة النور</div><nav><a href="index.html" style="color:#F2B233">الرئيسية</a><a href="services.html">خدماتنا</a><a href="doctors.html">الدكاترة</a><a href="booking.html">احجز موعد</a><a href="contact.html">تواصل</a><a href="admin.html">لوحة الأدمن</a></nav></header><section class="hero"><div><h1>رعاية طبية تبدأ من أول كلمة</h1><p>عيادة النور — أسنان، جلدية، وباطنة. مواعيد دقيقة، ودكاترة متخصصين، وحجز أونلاين في أقل من دقيقة.</p><a class="btn" href="booking.html">احجز موعدك</a><a class="btn ghost" href="services.html">الخدمات</a></div><div class="card"><h3 style="color:#22405F;font-size:22px">مواعيد اليوم</h3><table style="margin-top:14px" id="today-table"><thead><tr><th>الدكتور</th><th>المواعيد</th></tr></thead><tbody></tbody></table>
 <script>
 fetch("/api/catalog").then(r=>r.json()).then(d=>{
-  const t=document.getElementById("today-table");
+  const t=document.querySelector("#today-table tbody");
   (d.doctors||[]).forEach(x=>{
     const tr=document.createElement("tr");
-    const c1=document.createElement("td"); c1.textContent=x.title||x.name;
-    const c2=document.createElement("td"); c2.textContent=x.schedule||"";
+    const c1=document.createElement("td"); c1.dataset.label="الدكتور"; c1.textContent=x.title||x.name;
+    const c2=document.createElement("td"); c2.dataset.label="المواعيد"; c2.textContent=x.schedule||"";
     tr.appendChild(c1); tr.appendChild(c2); t.appendChild(tr);
   });
 });
