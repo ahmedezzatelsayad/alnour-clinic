@@ -34,3 +34,5 @@ npm run dev          # http://127.0.0.1:4173
 ---
 
 © 2026 Ahmed Elsayad — AI+ Academy · MIT License
+
+> النشر التلقائي: أي push على فرع main بيتبني وينشر على فيرسل تلقائيًا.
