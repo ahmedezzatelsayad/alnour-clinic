@@ -1,10 +1,10 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>احجز موعد · عيادة النور</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>احجز موعد · عيادة النور</title><script src="config.js"></script><script src="site.js"></script><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2322405F'/%3E%3Ctext x='32' y='44' font-size='38' text-anchor='middle' fill='%23F2B233' font-family='sans-serif'%3E%D9%86%3C/text%3E%3C/svg%3E"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Noto Kufi Arabic','Segoe UI',Tahoma,sans-serif;background:#F7F5F0;color:#1c2733;direction:rtl}
-header{background:#22405F;color:#fff;padding:18px 40px;display:flex;align-items:center;justify-content:space-between}
+header{background:#22405F;color:#fff;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .logo{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700}
 .badge{width:44px;height:44px;border-radius:12px;background:#F2B233;color:#22405F;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800}
-nav a{color:#fff;text-decoration:none;margin-inline-start:22px;font-size:16px;opacity:.92}
+nav a{color:#fff;text-decoration:none;margin-inline-start:16px;font-size:15px;opacity:.92;white-space:nowrap}
 nav a:hover{opacity:1;color:#F2B233}
 .hero{padding:44px 40px 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
 .hero h1{font-size:42px;line-height:1.35;color:#22405F}
@@ -26,4 +26,46 @@ th,td{padding:14px 16px;text-align:right;border-bottom:1px solid #e6ecf2;font-si
 th{background:#2C4E70;color:#fff}
 footer{background:#22405F;color:#dfe7ef;padding:24px 40px;margin-top:26px;font-size:15px;display:flex;justify-content:space-between}
 .ok{background:#e7f6ec;border:1px solid #9ad4ae;color:#1f6b3a;padding:14px;border-radius:9px;margin-top:16px;display:none}
-</style></head><body><header><div class="logo"><span class="badge">ن</span> عيادة النور</div><nav><a href="index.html">الرئيسية</a><a href="services.html">خدماتنا</a><a href="doctors.html">الدكاترة</a><a href="booking.html" style="color:#F2B233">احجز موعد</a><a href="contact.html">تواصل</a><a href="admin.html">لوحة الأدمن</a></nav></header><h2 class="sec">احجز موعدك</h2><form id="bk"><label>الاسم بالكامل</label><input required placeholder="مثال: محمد أحمد"><label>رقم الموبايل</label><input required inputmode="tel" placeholder="01xxxxxxxxx"><label>التخصص</label><select required><option>أسنان</option><option>جلدية</option><option>باطنة</option><option>أطفال</option></select><label>الموعد</label><input type="date" required><label>ملاحظات</label><textarea rows="3" placeholder="أي حاجة تحب الدكتور يعرفها"></textarea><button type="submit">تأكيد الحجز</button><div class="ok" id="ok">تم استلام حجزك، وهيوصلك تأكيد على الموبايل.</div></form><script>document.getElementById('bk').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').style.display='block';});</script><footer><div>عيادة النور · ١٥ شارع الهرم، الجيزة</div><div style="white-space:nowrap;font-size:14px">تليفون: 0100 000 0000</div></footer></body></html>
+</style></head><body><header><div class="logo"><span class="badge">ن</span> عيادة النور</div><nav><a href="index.html">الرئيسية</a><a href="services.html">خدماتنا</a><a href="doctors.html">الدكاترة</a><a href="booking.html" style="color:#F2B233">احجز موعد</a><a href="contact.html">تواصل</a><a href="admin.html">لوحة الأدمن</a></nav></header><h2 class="sec">احجز موعدك</h2><form id="bk"><input type="text" name="website" id="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><label>الاسم بالكامل</label><input id="f-name" required placeholder="مثال: محمد أحمد"><label>رقم الموبايل</label><input id="f-phone" required inputmode="tel" placeholder="01xxxxxxxxx"><label>الخدمة</label><select id="f-service" required></select><label>الدكتور</label><select id="f-doctor" required></select><label>الموعد</label><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px"><select id="f-day" required aria-label="اليوم"></select><select id="f-month" required aria-label="الشهر"></select><select id="f-year" required aria-label="السنة"><option>2026</option><option>2027</option></select></div><label>الساعة</label><select id="f-time" required></select><label>ملاحظات</label><textarea id="f-notes" rows="3" placeholder="أي حاجة تحب الدكتور يعرفها"></textarea><button type="submit" id="f-submit">تأكيد الحجز</button><div class="ok" id="ok">تم استلام حجزك، وهيوصلك تأكيد على الموبايل.</div><div class="ok" id="err" style="background:#fdecec;border-color:#e7a3a3;color:#8a1f1f">حصلت مشكلة، جرّب تاني أو كلّمنا على التليفون.</div></form><script>
+const C = window.CLINIC_CONFIG || {};
+const M = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const DAYS = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const TIMES = ["10:00","11:00","12:00","13:00","16:00","17:00","18:00","19:00","20:00"];
+const $ = (id) => document.getElementById(id);
+
+$("f-day").innerHTML = Array.from({length:31},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join("");
+$("f-month").innerHTML = M.map((m,i)=>`<option value="${i+1}">${m}</option>`).join("");
+$("f-time").innerHTML = TIMES.map(t=>`<option value="${t}">${t}</option>`).join("");
+const today = new Date();
+$("f-month").value = today.getMonth()+1;
+
+fetch((C.apiBase||"")+"/api/catalog").then(r=>r.json()).then(d=>{
+  $("f-service").innerHTML = (d.services||[]).map(s=>`<option value="${s.id}">${s.name}${s.price?" · "+s.price+" ج":""}</option>`).join("");
+  $("f-doctor").innerHTML = (d.doctors||[]).map(x=>`<option value="${x.id}">${x.name} — ${x.title||""}</option>`).join("");
+}).catch(()=>{});
+
+$("bk").addEventListener("submit", async (e)=>{
+  e.preventDefault();
+  $("ok").style.display = "none"; $("err").style.display = "none";
+  const btn = $("f-submit"); btn.disabled = true; btn.textContent = "بيتبعت...";
+  const d = String($("f-day").value).padStart(2,"0");
+  const m = String($("f-month").value).padStart(2,"0");
+  const payload = {
+    name: $("f-name").value.trim(),
+    phone: $("f-phone").value.trim(),
+    service_id: Number($("f-service").value)||null,
+    doctor_id: Number($("f-doctor").value)||null,
+    date: `${$("f-year").value}-${m}-${d}`,
+    time: $("f-time").value,
+    notes: $("f-notes").value.trim(),
+    website: $("website").value
+  };
+  try {
+    const r = await fetch((C.apiBase||"")+"/api/book", {method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)});
+    if (r.status === 201) { $("ok").style.display="block"; $("ok").scrollIntoView({block:"center"}); $("bk").reset(); $("f-month").value = today.getMonth()+1; }
+    else if (r.status === 409) { $("err").textContent = "الموعد ده محجوز بالفعل، اختار وقت تاني."; $("err").style.display="block"; }
+    else { $("err").style.display="block"; }
+  } catch { $("err").style.display="block"; }
+  btn.disabled = false; btn.textContent = "تأكيد الحجز";
+});
+</script><footer><div>عيادة النور · ١٥ شارع الهرم، الجيزة</div><div style="white-space:nowrap;font-size:14px">تليفون: 0100 000 0000</div></footer></body></html>
