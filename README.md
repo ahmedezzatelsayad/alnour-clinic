@@ -1,19 +1,36 @@
-# عيادة النور — موقع العيادة
+# عيادة النور — موقع فول ستاك
 
-موقع ٦ صفحات + لوحة أدمن، مبني بالكامل بواسطة وكيل ذكاء اصطناعي.
+موقع عيادة كامل: ست صفحات عربية RTL، حجوزات بتتحفظ في قاعدة بيانات، ولوحة أدمن بتقرا منها فعلًا.
 
-## الصفحات
-- `index.html` — الرئيسية
-- `services.html` — الخدمات والأسعار
-- `doctors.html` — فريق الدكاترة
-- `booking.html` — حجز موعد
-- `contact.html` — تواصل
-- `admin.html` — لوحة الأدمن
+**المكدس:** HTML/CSS/JS + دوال سيرفرلس على Vercel + Supabase Postgres. التكلفة صفر.
 
-## التشغيل
+## التشغيل محليًا
+
 ```bash
-python3 -m http.server 8080
+npm run dev          # http://127.0.0.1:4173
 ```
 
-## الترخيص
-MIT
+محليًا بيستخدم SQLite (`/tmp/clinic.db`) بنفس الجداول. على فيرسل بيستخدم Supabase.
+
+## النشر
+
+1. اعمل مشروع على Supabase وشغّل `db/schema.sql` في SQL Editor.
+2. ارفع المشروع على GitHub.
+3. Import في Vercel، وحدّد المتغيرات: `SUPABASE_URL` و`SUPABASE_SERVICE_KEY` و`ADMIN_TOKEN`.
+
+## الـAPI
+
+| المسار | الطريقة | الحماية |
+|---|---|---|
+| `/api/catalog` | GET | عام |
+| `/api/book` | POST | عام (فخ سبام + تحقق) |
+| `/api/appointments` | GET | `x-admin-token` |
+| `/api/appointments/:id` | PATCH | `x-admin-token` |
+
+## التخصيص
+
+كل حاجة العيادة (الاسم، التليفون، العنوان، المواعيد، الألوان) في ملف واحد: `config.js`.
+
+---
+
+© 2026 Ahmed Elsayad — AI+ Academy · MIT License
